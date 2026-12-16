@@ -18,6 +18,6 @@ Serve this directory as a static site. For GitHub Pages, select **Settings → P
 
 ## Android
 
-[Download Android APK v1.0.0](https://induchetkuri25.github.io/LLM-Architecture-and-Vector-Database-Explorer/LLM-Explorer-v1.0.0.apk). This signed build is intended for sideloading on Android 6.0 or later.
+[Download Android APK v1.0.0](https://github.com/InduChetkuri25/LLM-Architecture-and-Vector-Database-Explorer/raw/refs/tags/v1.0.0/LLM-Explorer-v1.0.0.apk). This signed build is intended for sideloading on Android 6.0 or later.
 
 The native APK bundles the same static site in an Android WebView. The web app also runs in Android browsers. See the Android build instructions in the `android` directory.
