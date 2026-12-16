@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trace a request from the interface to a cited answer, then follow the document and query paths in a RAG system.">
+  <meta name="theme-color" content="#122646">
+  <title>LLM chatbot architecture · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/architecture.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html">Self-assessment</a>
+<a href="architecture.html" aria-current="page">Architecture</a>
+<a href="vector-search.html">Vector search</a>
+<a href="comparison.html">Database comparison</a>
+<a href="security.html">Security</a>
+<a href="research.html">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>LLM chatbot architecture</h1><p>Trace a request from the interface to a cited answer, then follow the document and query paths in a RAG system.</p></div></header>
+
+<div class="wrap content architecture">
+  <section><h2>Chatbot request flow</h2><p>Select a component in the diagram to read what it does.</p>
+    <div class="diagram-layout" data-diagram="chatbot"><div class="diagram-panel"></div><div class="panel diagram-detail" aria-live="polite"></div></div>
+  </section>
+  <section><h2>Retrieval-augmented generation (RAG)</h2><p>The ingestion pipeline prepares material in advance. At query time, retrieval connects the question to that stored material before inference.</p>
+    <div class="diagram-layout" data-diagram="rag"><div class="diagram-panel"></div><div class="panel diagram-detail" aria-live="polite"></div></div>
+  </section>
+</div>
+
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>

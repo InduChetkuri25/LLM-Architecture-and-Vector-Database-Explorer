@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write your own explanations and conclusions. Your notes are saved in this browser.">
+  <meta name="theme-color" content="#122646">
+  <title>Research notes · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html">Self-assessment</a>
+<a href="architecture.html">Architecture</a>
+<a href="vector-search.html">Vector search</a>
+<a href="comparison.html">Database comparison</a>
+<a href="security.html">Security</a>
+<a href="research.html" aria-current="page">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>Research notes</h1><p>Write your own explanations and conclusions. Your notes are saved in this browser.</p></div></header>
+
+<div class="wrap content research">
+  <div class="actions"><button type="button" class="button primary" id="print-notes">Print / Save as PDF</button><a class="button secondary" href="assessment.html">Review self-assessment</a></div>
+  <p id="assessment-summary"></p>
+  <p id="save-status" role="status"></p>
+  <div class="notes-grid"><div class="note-field"><label for="proficiency">My proficiency ratings</label><textarea id="proficiency" data-save="note-proficiency" rows="4" placeholder="Summarize your ratings and the work that supports them."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="architecture">Chatbot architecture explanation</label><textarea id="architecture" data-save="note-architecture" rows="4" placeholder="Explain what happens to a request from the interface to the cited answer."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="definition">Vector database definition</label><textarea id="definition" data-save="note-definition" rows="4" placeholder="Write your own definition and explain how similarity search works."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="problem">Hypothetical problem statement</label><textarea id="problem" data-save="note-problem" rows="4" placeholder="Define the users, documents, access boundaries, and expected outcomes."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="rationale">Database selection rationale</label><textarea id="rationale" data-save="note-rationale" rows="4" placeholder="Explain your shortlist and the evidence behind your choice."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="assumptions">Assumptions</label><textarea id="assumptions" data-save="note-assumptions" rows="4" placeholder="List what you assumed about the workload, data, and deployment."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="limitations">Technical limitations</label><textarea id="limitations" data-save="note-limitations" rows="4" placeholder="Record open questions and the limits of the evidence you gathered."></textarea><div class="print-note" aria-hidden="true"></div></div><div class="note-field"><label for="references">Research references</label><textarea id="references" data-save="note-references" rows="4" placeholder="Record titles, URLs, and access dates for sources you actually consulted."></textarea><div class="print-note" aria-hidden="true"></div></div></div>
+</div>
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try each exercise and choose the rating that reflects how much help you needed.">
+  <meta name="theme-color" content="#122646">
+  <title>Technical self-assessment · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html" aria-current="page">Self-assessment</a>
+<a href="architecture.html">Architecture</a>
+<a href="vector-search.html">Vector search</a>
+<a href="comparison.html">Database comparison</a>
+<a href="security.html">Security</a>
+<a href="research.html">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>Technical self-assessment</h1><p>Try each exercise and choose the rating that reflects how much help you needed.</p></div></header>
+    <div class="wrap content"><p class="notice">Ratings start blank and are saved in this browser when you choose them.</p><fieldset class="panel assessment"><legend>Artificial intelligence</legend><p>Write a rule-based classifier that routes support tickets to billing, access, or review. Include an ambiguous ticket and explain which rule wins.</p><p class="muted">Try the same inputs in a different order. Check that routing stays deterministic and that an unmatched ticket reaches review.</p><div class="ratings">
+<label><input type="radio" name="ai" value="A" data-save="rating-ai"> A · Can code independently</label>
+<label><input type="radio" name="ai" value="B" data-save="rating-ai"> B · Can code under supervision</label>
+<label><input type="radio" name="ai" value="C" data-save="rating-ai"> C · Little or no understanding</label>
+</div></fieldset><fieldset class="panel assessment"><legend>Machine learning</legend><p>Implement a one-feature linear regression model and update its weight with gradient descent. Use separate training and held-out examples.</p><p class="muted">Track training loss and report held-out error. Explain how changing the learning rate changes convergence.</p><div class="ratings">
+<label><input type="radio" name="ml" value="A" data-save="rating-ml"> A · Can code independently</label>
+<label><input type="radio" name="ml" value="B" data-save="rating-ml"> B · Can code under supervision</label>
+<label><input type="radio" name="ml" value="C" data-save="rating-ml"> C · Little or no understanding</label>
+</div></fieldset><fieldset class="panel assessment"><legend>Deep learning</legend><p>Implement the forward pass for a two-layer network with a ReLU hidden layer. Use a tiny input and a fixed set of weights.</p><p class="muted">Verify the output by hand. Compare against the same layers with the activation removed and explain the difference.</p><div class="ratings">
+<label><input type="radio" name="dl" value="A" data-save="rating-dl"> A · Can code independently</label>
+<label><input type="radio" name="dl" value="B" data-save="rating-dl"> B · Can code under supervision</label>
+<label><input type="radio" name="dl" value="C" data-save="rating-dl"> C · Little or no understanding</label>
+</div></fieldset><fieldset class="panel assessment"><legend>Large language models</legend><p>Build a word tokenizer and a tiny scaled dot-product attention calculation over three fixed token vectors.</p><p class="muted">Check that each row of attention weights sums to one. Explain what a causal mask would do to the first token’s attention.</p><div class="ratings">
+<label><input type="radio" name="llm" value="A" data-save="rating-llm"> A · Can code independently</label>
+<label><input type="radio" name="llm" value="B" data-save="rating-llm"> B · Can code under supervision</label>
+<label><input type="radio" name="llm" value="C" data-save="rating-llm"> C · Little or no understanding</label>
+</div></fieldset></div>
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>

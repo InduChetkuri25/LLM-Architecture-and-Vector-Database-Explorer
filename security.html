@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Place controls at each trust boundary and examine the risks that remain.">
+  <meta name="theme-color" content="#122646">
+  <title>Security architecture · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html">Self-assessment</a>
+<a href="architecture.html">Architecture</a>
+<a href="vector-search.html">Vector search</a>
+<a href="comparison.html">Database comparison</a>
+<a href="security.html" aria-current="page">Security</a>
+<a href="research.html">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>Security architecture</h1><p>Place controls at each trust boundary and examine the risks that remain.</p></div></header>
+
+<div class="wrap content">
+  <section><h2>Threats and defensive controls</h2>
+  <div class="table-scroll" tabindex="0" aria-label="Threats and defensive controls table"><table><thead><tr><th scope="col">Threat</th><th scope="col">What can happen</th><th scope="col">Controls and limitations</th></tr></thead><tbody><tr><th scope="row">Direct prompt injection</th><td>A user asks the model to disregard application rules.</td><td>Validate input shape and keep permissions and action checks in application code. Screening can miss unusual wording.</td></tr><tr><th scope="row">Indirect prompt injection</th><td>Retrieved material contains instructions that try to redirect the assistant.</td><td>Treat retrieved text as untrusted data. Restrict available actions and validate outputs. Delimiters alone cannot enforce trust.</td></tr><tr><th scope="row">Sensitive information exposure</th><td>Responses or telemetry contain information beyond the user’s need.</td><td>Minimize data sent to the model, redact sensitive output, and control log access. Redaction cannot reliably identify every sensitive value.</td></tr><tr><th scope="row">Unauthorized document retrieval</th><td>The search returns a document outside the user’s role or tenant.</td><td>Enforce document-level authorization and permission checks in retrieval, then recheck before passing context downstream. Stale ACLs can still cause access errors.</td></tr><tr><th scope="row">Hallucinations</th><td>The model makes a claim the sources do not support.</td><td>Require citations, validate references, and route high-impact answers to human review. A valid citation can still be attached to an unsupported claim.</td></tr><tr><th scope="row">Data poisoning</th><td>Untrusted or compromised material enters the corpus and influences results.</td><td>Track provenance, restrict ingestion, and review high-risk updates. Approved sources can still be compromised.</td></tr><tr><th scope="row">Insecure output handling</th><td>Downstream systems treat generated text as executable or trusted input.</td><td>Validate structured output against schemas and escape text for the destination. A valid schema does not establish that an operation is authorized.</td></tr><tr><th scope="row">Excessive resource consumption</th><td>Large inputs or bursts of requests exhaust retrieval or inference capacity.</td><td>Use per-identity rate limits, token budgets, timeouts, and usage alerts. Distributed demand can bypass a simple per-user limit.</td></tr></tbody></table></div></section>
+  <section class="module-grid criteria">
+    <article class="panel"><h3>Audit logging</h3><p>Record request IDs, policy decisions, authorized source IDs, and review outcomes. Limit log access and retention. Logging helps investigate an incident after a control fails.</p></article>
+    <article class="panel"><h3>Human review</h3><p>Assign reviewers and escalation criteria for decisions with serious consequences. Review is slower than automated checks, and reviewers need enough source context to spot errors.</p></article>
+    <article class="panel"><h3>Authorization boundary</h3><p>Keep identity, role, document permissions, and tool permissions outside the model. Re-evaluate access when data is retrieved, cited, or acted on.</p></article>
+  </section>
+</div>
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>

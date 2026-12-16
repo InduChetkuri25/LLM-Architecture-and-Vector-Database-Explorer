@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use product documentation and your own measurements to evaluate six options.">
+  <meta name="theme-color" content="#122646">
+  <title>Vector database comparison · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html">Self-assessment</a>
+<a href="architecture.html">Architecture</a>
+<a href="vector-search.html">Vector search</a>
+<a href="comparison.html" aria-current="page">Database comparison</a>
+<a href="security.html">Security</a>
+<a href="research.html">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>Vector database comparison</h1><p>Use product documentation and your own measurements to evaluate six options.</p></div></header>
+
+<div class="wrap content">
+  <section class="panel scenario"><h2>Enterprise security documentation assistant</h2><p>Imagine an assistant that helps employees find approved policies, incident runbooks, and remediation guidance. Documents have team restrictions and revision histories. Retrieved sources must be current, authorized for the employee, and citable.</p></section>
+  <section><h2>Capabilities to verify</h2><p>Feature support can vary by version, hosting mode, and plan. The product names link to their documentation.</p>
+  <div class="table-scroll comparison" tabindex="0" aria-label="Database comparison table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Similarity metrics</th><th scope="col">Indexing</th><th scope="col">Persistence and filtering</th><th scope="col">Deployment and operations</th></tr></thead><tbody><tr><th scope="row"><a href="https://docs.trychroma.com/">ChromaDB</a></th><td>Cosine, L2, inner product</td><td>HNSW locally; other architecture in managed deployments</td><td>In-memory or persistent; metadata and document filters</td><td>Easy local start. Check scale limits, authentication and tenant isolation for the deployment you choose.</td></tr><tr><th scope="row"><a href="https://github.com/facebookresearch/faiss/wiki">FAISS</a></th><td>L2, inner product; cosine with normalized vectors</td><td>Flat, HNSW, IVF and product quantization</td><td>Save supported indexes to disk; metadata handling belongs in the application</td><td>Library, so plan service, backups, authorization and updates yourself. CPU and GPU options depend on the index.</td></tr><tr><th scope="row"><a href="https://qdrant.tech/documentation/">Qdrant</a></th><td>Cosine, dot, Euclidean, Manhattan</td><td>HNSW, with indexed payload filtering</td><td>Persistent storage; payload filters and indexes</td><td>Self-hosted or managed. Review clustering, resource use and credential scope.</td></tr><tr><th scope="row"><a href="https://docs.pinecone.io/">Pinecone</a></th><td>Cosine, dot product, Euclidean</td><td>Managed, with plan-dependent behavior and limited index tuning</td><td>Managed persistence; metadata filters and namespaces</td><td>Managed operations. Check regional availability, private connectivity, service limits, and usage-based costs.</td></tr><tr><th scope="row"><a href="https://milvus.io/docs">Milvus</a></th><td>L2, inner product, cosine; additional metrics by vector type</td><td>HNSW, IVF and more, depending on configuration</td><td>Persistent storage; scalar metadata filters</td><td>Local and distributed deployment options. Compare infrastructure burden, RBAC and upgrade processes.</td></tr><tr><th scope="row"><a href="https://github.com/pgvector/pgvector">PostgreSQL + pgvector</a></th><td>L2, cosine, inner product, L1; additional operators by type</td><td>Exact scans, HNSW, IVFFlat</td><td>PostgreSQL persistence; SQL filters, joins and row-level security</td><td>Can reuse an existing database. Measure query plans and filtered ANN recall, and budget for database upkeep.</td></tr></tbody></table></div></section>
+  <section><h2>How to evaluate a shortlist</h2><div class="module-grid criteria">
+    <article class="panel"><h3>Define workload and scale</h3><p>Estimate corpus size, change rate, query concurrency, and filter selectivity. Measure p95 latency and recall@k with the same corpus, metric, and queries for each contender.</p></article>
+    <article class="panel"><h3>Verify security and recovery</h3><p>Prove unauthorized documents stay excluded before retrieval. Check encryption, network boundaries, audit export, tenant isolation, backups, and restore procedures.</p></article>
+    <article class="panel"><h3>Estimate cost and maintenance</h3><p>Compare hosting, storage, reads, writes, replicas, and operator time at expected and peak loads. Note who owns upgrades, incidents, and reindexing.</p></article>
+  </div><p><a href="research.html">Record your selection rationale in Research notes →</a></p></section>
+</div>
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>

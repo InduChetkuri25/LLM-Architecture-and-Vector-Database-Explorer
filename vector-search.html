@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rank six sample documents by comparing their three-dimensional vectors to a query vector.">
+  <meta name="theme-color" content="#122646">
+  <title>Vector database explorer · LLM Explorer</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/vector-search.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-192.png" width="36" height="36" alt=""> LLM Explorer</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a>
+<a href="assessment.html">Self-assessment</a>
+<a href="architecture.html">Architecture</a>
+<a href="vector-search.html" aria-current="page">Vector search</a>
+<a href="comparison.html">Database comparison</a>
+<a href="security.html">Security</a>
+<a href="research.html">Research notes</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="page-intro"><div class="wrap"><h1>Vector database explorer</h1><p>Rank six sample documents by comparing their three-dimensional vectors to a query vector.</p></div></header>
+
+<div class="wrap content">
+  <p class="notice">These predefined vectors are demonstration data. The calculations run in this browser over local JSON. A production vector database typically adds an index, persistence, and access controls.</p>
+  <div class="lab">
+    <form id="search-form" class="panel lab-form">
+      <h2>Search parameters</h2>
+      <fieldset><legend>Query vector</legend><div class="coordinates">
+        <label>x <input name="x" type="number" step="any" min="-1000000" max="1000000" value="1" required></label>
+        <label>y <input name="y" type="number" step="any" min="-1000000" max="1000000" value="0" required></label>
+        <label>z <input name="z" type="number" step="any" min="-1000000" max="1000000" value="0" required></label>
+      </div></fieldset>
+      <label>Similarity metric <select name="metric"><option value="cosine">Cosine similarity</option><option value="dot">Dot product</option><option value="distance">Euclidean distance</option></select></label>
+      <label>Document category <select name="category"><option value="">All categories</option></select></label>
+      <label>Top-k matches <input name="topK" type="number" min="1" value="3" required></label>
+      <button class="button primary" id="run-search" type="submit" disabled>Run search</button>
+    </form>
+    <section class="panel lab-results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Ranked results</h2>
+      <p id="search-status" role="status">Loading the sample dataset…</p>
+      <p id="metric-explanation" class="formula"></p>
+      <div class="table-scroll" tabindex="0" aria-label="Ranked results table"><table><thead><tr><th scope="col">Rank</th><th scope="col">Document</th><th scope="col">Vector</th><th scope="col" id="score-heading">Score</th></tr></thead><tbody id="search-results"></tbody></table></div>
+      <details id="worked-example" hidden><summary>Work through the top result</summary><p id="calculation" class="formula"></p></details>
+    </section>
+  </div>
+  <section><h2>Sample dataset</h2><p>Here the three coordinates loosely represent security, infrastructure, and machine learning. They were chosen by hand for the exercise.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Sample dataset table"><table><thead><tr><th scope="col">Document</th><th scope="col">Category</th><th scope="col">Vector</th></tr></thead><tbody id="dataset"></tbody></table></div>
+  </section>
+</div>
+
+  </main>
+  <footer class="site-foot"><div class="wrap">LLM Architecture &amp; Vector Database Explorer <button type="button" id="install-app" hidden>Install app</button></div></footer>
+</body>
+</html>
